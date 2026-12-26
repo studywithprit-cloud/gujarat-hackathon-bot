@@ -1,5 +1,1 @@
-selenium
-webdriver-manager
-beautifulsoup4
-requests
-undetected-chromedriver
+# Standard library only. Python 3.11 or later.
