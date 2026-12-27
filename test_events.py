@@ -13,3 +13,9 @@ class Archive(unittest.TestCase):
     def test_examples(self):
         self.assertTrue(list(find_events()))
         self.assertNotEqual(checklist("Devfolio"), checklist("Google Forms"))
+
+    def test_terms_and_invalid_links(self):
+        rows = [None, {}, {"name": "Meet Up", "link": "https://["},
+                {"name": "Meet Up", "link": "https://example.org:invalid"},
+                {"name": "Meet Up", "link": "https://example.org"}]
+        self.assertEqual(list(find_events(" UP  meet ", rows)), [("Meet Up", "https://example.org")])

@@ -15,15 +15,25 @@ EVENTS = [{'name': 'BioQuest Hackathon 2025 (Gujarat Biotech Uni, Gandhinagar)',
 
 
 def find_events(query="", events=EVENTS):
+    terms = query.casefold().split()
     seen = set()
     for item in events:
-        link = item["link"].strip()
-        parsed = urlsplit(link)
-        if parsed.scheme != "https" or not parsed.hostname or parsed.username or link in seen:
+        if not isinstance(item, dict):
             continue
-        if query.strip().casefold() in item["name"].casefold():
+        name, link = item.get("name"), item.get("link")
+        if not isinstance(name, str) or not name.strip() or not isinstance(link, str):
+            continue
+        link = link.strip()
+        try:
+            parsed = urlsplit(link)
+            if (parsed.scheme != "https" or not parsed.hostname or parsed.username is not None
+                    or parsed.port == 0 or any(c.isspace() for c in link)):
+                continue
+        except ValueError:
+            continue
+        if link not in seen and all(term in name.casefold() for term in terms):
             seen.add(link)
-            yield item["name"], link
+            yield name, link
 
 
 if __name__ == "__main__":

@@ -10,3 +10,7 @@ python -m unittest -v
 ~~~
 
 The preparation scripts run offline. They replace experimental browser autofill and automatic file attachment. They never read config.json, open accounts, attach résumés or submit applications. Keep personal files outside the repository.
+
+## Verification
+
+Run python scraper.py virtual gujarat to match all words in any order. Run python -m unittest to check malformed entries and duplicates. The archive is historical and availability is unverified.
